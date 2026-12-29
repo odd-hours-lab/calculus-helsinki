@@ -3,16 +3,16 @@
   "progress/lesson1": {
    "lesson": 1,
    "run": 1,
-   "slide": "s1q1",
-   "slideTitle": "One input, exactly one output",
-   "slideNumber": 9,
+   "slide": "s3c",
+   "slideTitle": "Check before you start",
+   "slideNumber": 29,
    "routes": {
-    "1": "q",
+    "1": "f",
     "2": "f",
     "3": "f"
    },
    "justTheMath": false,
-   "updatedAt": "2026-12-29T11:39:06.412Z"
+   "updatedAt": "2026-12-29T11:39:19.648Z"
   },
   "answers/r1_w1": {
    "lesson": 1,
@@ -540,6 +540,15 @@
    "from": "f",
    "to": "q",
    "at": "2026-12-29T11:39:06.010Z"
+  },
+  "events/1798544355392-bxms": {
+   "lesson": 1,
+   "run": 1,
+   "type": "switch",
+   "subtopic": 1,
+   "from": "q",
+   "to": "f",
+   "at": "2026-12-29T11:39:15.392Z"
   }
  }
 }
