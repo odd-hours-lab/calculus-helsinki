@@ -468,6 +468,14 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-29T10:55:52.871Z"
+  },
+  "workbook/1C1": {
+   "lesson": 1,
+   "item": "1C1",
+   "question": "f(x)=2x^2-x. Simplify \\dfrac{f(x+h)-f(x)}{h}, where h\\ne0.",
+   "hint": true,
+   "hs": 1,
+   "at": "2026-12-29T11:11:28.562Z"
   }
  }
 }
