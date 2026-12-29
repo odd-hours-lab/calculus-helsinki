@@ -426,6 +426,17 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-29T00:19:38.326Z"
+  },
+  "workbook/1B2": {
+   "lesson": 1,
+   "item": "1B2",
+   "question": "f(x)=x^2-2x. Solve f(x)=15.",
+   "text": "5,-3",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-29T10:30:51.276Z"
   }
  }
 }
