@@ -3,16 +3,16 @@
   "progress/lesson1": {
    "lesson": 1,
    "run": 1,
-   "slide": "s3f6",
-   "slideTitle": "Common mistake: heights",
-   "slideNumber": 35,
+   "slide": "s3f5",
+   "slideTitle": "Example: read everything",
+   "slideNumber": 34,
    "routes": {
     "1": "f",
     "2": "f",
     "3": "f"
    },
    "justTheMath": false,
-   "updatedAt": "2026-12-29T11:37:56.703Z"
+   "updatedAt": "2026-12-29T11:38:14.141Z"
   },
   "answers/r1_w1": {
    "lesson": 1,
