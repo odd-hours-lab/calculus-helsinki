@@ -497,7 +497,9 @@
    "question": "f(x)=x^2+bx and f(3)=3. Find b. Then solve f(x)=0.",
    "answer": true,
    "show": true,
-   "at": "2026-12-29T11:23:15.163Z"
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-29T11:23:34.917Z"
   }
  }
 }
