@@ -521,6 +521,14 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-29T11:26:34.005Z"
+  },
+  "workbook/1D2": {
+   "lesson": 1,
+   "item": "1D2",
+   "question": "A student writes: \"f(2x)=2f(x), because we can take the 2 out.\" Test this for f(x)=2x-1. Then find one function for which it is true.",
+   "answer": true,
+   "show": true,
+   "at": "2026-12-29T11:32:33.890Z"
   }
  }
 }
