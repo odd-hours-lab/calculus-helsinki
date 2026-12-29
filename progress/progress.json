@@ -447,6 +447,16 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-29T10:46:25.184Z"
+  },
+  "workbook/1B4": {
+   "lesson": 1,
+   "item": "1B4",
+   "question": "g(x)=\\dfrac{x-3}{x+1}. Find g(0) and g(2). For which x is g(x) not defined?",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-29T10:47:31.702Z"
   }
  }
 }
