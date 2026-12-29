@@ -490,6 +490,14 @@
    "mark": "wrong",
    "tries": 3,
    "at": "2026-12-29T11:19:48.618Z"
+  },
+  "workbook/1C3": {
+   "lesson": 1,
+   "item": "1C3",
+   "question": "f(x)=x^2+bx and f(3)=3. Find b. Then solve f(x)=0.",
+   "answer": true,
+   "show": true,
+   "at": "2026-12-29T11:23:15.163Z"
   }
  }
 }
