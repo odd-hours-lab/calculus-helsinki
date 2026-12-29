@@ -475,7 +475,9 @@
    "question": "f(x)=2x^2-x. Simplify \\dfrac{f(x+h)-f(x)}{h}, where h\\ne0.",
    "hint": true,
    "hs": 1,
-   "at": "2026-12-29T11:11:28.562Z"
+   "answer": true,
+   "show": true,
+   "at": "2026-12-29T11:11:48.548Z"
   }
  }
 }
