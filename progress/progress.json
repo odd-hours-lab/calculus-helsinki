@@ -487,7 +487,9 @@
    "question": "f(x)=\\dfrac1x. Simplify \\dfrac{f(x+h)-f(x)}{h}, where h\\ne0.",
    "answer": true,
    "show": true,
-   "at": "2026-12-29T11:15:14.591Z"
+   "mark": "wrong",
+   "tries": 1,
+   "at": "2026-12-29T11:15:28.333Z"
   }
  }
 }
