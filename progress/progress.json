@@ -871,6 +871,16 @@
    "mark": "wrong",
    "tries": 2,
    "at": "2026-12-30T22:48:11.126Z"
+  },
+  "workbook/3C2": {
+   "lesson": 1,
+   "item": "3C2",
+   "question": "Find all intercepts of f(x)=x^3-4x.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T22:53:42.314Z"
   }
  }
 }
