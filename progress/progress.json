@@ -937,6 +937,20 @@
    "correct": true,
    "status": "self",
    "at": "2026-12-30T23:07:20.805Z"
+  },
+  "answers/r1_s3p2": {
+   "lesson": 1,
+   "run": 1,
+   "item": "s3p2",
+   "subtopic": 3,
+   "kind": "problem",
+   "question": "On which intervals is this function increasing?",
+   "attempts": 2,
+   "answer": "[-4,1),[2,4]",
+   "hints": 0,
+   "correct": false,
+   "status": "trying",
+   "at": "2026-12-30T23:10:29.686Z"
   }
  }
 }
