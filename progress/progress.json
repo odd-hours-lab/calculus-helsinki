@@ -728,7 +728,9 @@
    "question": "A student simplifies \\dfrac{x^2-4}{x-2}=x+2 and says: \"The domain is all real numbers.\" Find the mistake.",
    "answer": true,
    "show": true,
-   "at": "2026-12-30T18:29:24.409Z"
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T18:30:07.288Z"
   }
  }
 }
