@@ -589,6 +589,16 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T17:53:20.969Z"
+  },
+  "workbook/2A5": {
+   "lesson": 1,
+   "item": "2A5",
+   "question": "Find the domain of f(x)=\\sqrt{x+9}.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T17:54:31.904Z"
   }
  }
 }
