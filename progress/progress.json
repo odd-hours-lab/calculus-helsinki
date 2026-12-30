@@ -891,6 +891,14 @@
    "mark": "wrong",
    "tries": 1,
    "at": "2026-12-30T22:58:11.573Z"
+  },
+  "workbook/3C4": {
+   "lesson": 1,
+   "item": "3C4",
+   "question": "Find the points where the graphs of y=x^2 and y=x+2 meet.",
+   "answer": true,
+   "show": true,
+   "at": "2026-12-30T23:02:04.789Z"
   }
  }
 }
