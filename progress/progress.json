@@ -579,6 +579,16 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T17:52:50.933Z"
+  },
+  "workbook/2A4": {
+   "lesson": 1,
+   "item": "2A4",
+   "question": "Find the domain of f(x)=\\dfrac{1}{x-4}.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T17:53:20.969Z"
   }
  }
 }
