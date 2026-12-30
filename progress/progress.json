@@ -639,8 +639,18 @@
    "answer": true,
    "show": true,
    "mark": "right",
+   "tries": 2,
+   "at": "2026-12-30T18:06:09.959Z"
+  },
+  "workbook/2B3": {
+   "lesson": 1,
+   "item": "2B3",
+   "question": "Find the domain of f(x)=\\dfrac{1}{x^2-9}.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
    "tries": 1,
-   "at": "2026-12-30T18:04:22.811Z"
+   "at": "2026-12-30T18:06:13.423Z"
   }
  }
 }
