@@ -549,6 +549,16 @@
    "from": "q",
    "to": "f",
    "at": "2026-12-29T11:39:15.392Z"
+  },
+  "workbook/2A1": {
+   "lesson": 1,
+   "item": "2A1",
+   "question": "Write as an interval: -1\\le x<4.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T17:51:35.886Z"
   }
  }
 }
