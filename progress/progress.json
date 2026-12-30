@@ -681,6 +681,14 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T18:10:56.176Z"
+  },
+  "workbook/2C1": {
+   "lesson": 1,
+   "item": "2C1",
+   "question": "Find the domain of f(x)=\\dfrac{x-3}{x^2+9x-22}.",
+   "answer": true,
+   "show": true,
+   "at": "2026-12-30T18:12:27.366Z"
   }
  }
 }
