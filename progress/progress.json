@@ -688,7 +688,9 @@
    "question": "Find the domain of f(x)=\\dfrac{x-3}{x^2+9x-22}.",
    "answer": true,
    "show": true,
-   "at": "2026-12-30T18:12:27.366Z"
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T18:12:50.476Z"
   }
  }
 }
