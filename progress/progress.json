@@ -758,7 +758,9 @@
    "question": "Find the y-intercept of f(x)=3x^2-x+7.",
    "answer": true,
    "show": true,
-   "at": "2026-12-30T18:45:29.545Z"
+   "mark": "wrong",
+   "tries": 3,
+   "at": "2026-12-30T18:48:52.349Z"
   }
  }
 }
