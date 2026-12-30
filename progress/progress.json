@@ -661,6 +661,16 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T18:09:08.493Z"
+  },
+  "workbook/2B5": {
+   "lesson": 1,
+   "item": "2B5",
+   "question": "Find the range of f(x)=3-x^2.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T18:09:30.975Z"
   }
  }
 }
