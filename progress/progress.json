@@ -952,6 +952,18 @@
    "status": "solution",
    "done": true,
    "at": "2026-12-30T23:10:43.321Z"
+  },
+  "answers/r1_s3p3": {
+   "lesson": 1,
+   "run": 1,
+   "item": "s3p3",
+   "subtopic": 3,
+   "kind": "problem",
+   "question": "In which equation is y a function of x?",
+   "hints": 1,
+   "attempts": 0,
+   "status": "trying",
+   "at": "2026-12-30T23:11:51.172Z"
   }
  }
 }
