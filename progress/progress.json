@@ -751,6 +751,14 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T18:43:24.446Z"
+  },
+  "workbook/3A2": {
+   "lesson": 1,
+   "item": "3A2",
+   "question": "Find the y-intercept of f(x)=3x^2-x+7.",
+   "answer": true,
+   "show": true,
+   "at": "2026-12-30T18:45:29.545Z"
   }
  }
 }
