@@ -701,6 +701,16 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T18:22:55.884Z"
+  },
+  "workbook/2C3": {
+   "lesson": 1,
+   "item": "2C3",
+   "question": "Find the domain of f(x)=\\dfrac{1}{\\sqrt{9-3x}}.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T18:24:34.067Z"
   }
  }
 }
