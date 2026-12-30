@@ -861,6 +861,14 @@
    "mark": "wrong",
    "tries": 1,
    "at": "2026-12-30T22:44:04.709Z"
+  },
+  "workbook/3C1": {
+   "lesson": 1,
+   "item": "3C1",
+   "question": "f(x)=x^2-6x+5. Find the intercepts, the lowest point, the range, and the intervals where f is increasing and decreasing.",
+   "answer": true,
+   "show": true,
+   "at": "2026-12-30T22:47:44.452Z"
   }
  }
 }
