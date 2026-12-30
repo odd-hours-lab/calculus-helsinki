@@ -761,6 +761,16 @@
    "mark": "right",
    "tries": 4,
    "at": "2026-12-30T18:49:02.749Z"
+  },
+  "workbook/3A3": {
+   "lesson": 1,
+   "item": "3A3",
+   "question": "Find the x-intercept of f(x)=2x-10.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T18:49:45.013Z"
   }
  }
 }
