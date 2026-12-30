@@ -3,16 +3,16 @@
   "progress/lesson1": {
    "lesson": 1,
    "run": 1,
-   "slide": "s3f5",
-   "slideTitle": "Example: read everything",
-   "slideNumber": 34,
+   "slide": "s3p",
+   "slideTitle": "Your turn",
+   "slideNumber": 36,
    "routes": {
     "1": "f",
     "2": "f",
     "3": "f"
    },
    "justTheMath": false,
-   "updatedAt": "2026-12-30T23:06:24.036Z"
+   "updatedAt": "2026-12-30T23:06:56.288Z"
   },
   "answers/r1_w1": {
    "lesson": 1,
