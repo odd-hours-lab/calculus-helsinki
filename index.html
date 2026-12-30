@@ -61,6 +61,10 @@ input[type=range]{width:100%;height:50px;accent-color:var(--ac);touch-action:non
 .line{display:block;width:100%;background:#fff;border-radius:16px;padding:12px 26px;margin-bottom:12px;font-size:36px;box-shadow:0 5px 0 #0C3B3C22}.line.bad{background:#FBDCD4;box-shadow:inset 0 0 0 5px var(--no)}.line.dim{opacity:.5}
 .note{position:absolute;right:0;bottom:88px;width:120px;height:120px;background:linear-gradient(135deg,#0000 50%,var(--y) 50%);z-index:4}
 .over{position:absolute;inset:0;background:#0C3B3Cd9;z-index:30;display:grid;place-items:center}.over .card{width:1160px;padding:34px 54px;max-height:1070px}
+.over .card.wide{width:1760px;height:984px;max-height:984px;padding:0;overflow:hidden}.toc{display:grid;grid-template-columns:560px 1fr;height:100%}.tleft{background:var(--pa);padding:34px 26px;display:flex;flex-direction:column;gap:8px}.tleft h3,.th h3{font-size:64px;margin:0}.tleft h3{padding-left:14px;margin-bottom:8px}
+.ts{display:flex;gap:20px;align-items:center;text-align:left;padding:14px;border-radius:16px;width:100%}.ts:hover{background:#ffffff90}.ts.on{background:#fff;box-shadow:0 5px 0 #0C3B3C22}.ts .n{font:900 44px/64px "Sofia Sans Extra Condensed";width:64px;border-radius:12px;color:#fff;background:var(--c);text-align:center;flex:none}.tt{flex:1;min-width:0}.tt b{font-size:30px;display:block;line-height:1.15}.tt i{display:block;height:8px;border-radius:8px;background:#0C3B3C22;margin:9px 0 6px;overflow:hidden}.tt em{display:block;height:100%;background:var(--c)}.tt small{font-size:22px}.tt mark{background:var(--y);color:var(--ink);font-weight:700;padding:1px 12px;border-radius:99px;margin-left:8px}
+.tright{padding:34px 44px 30px;display:flex;flex-direction:column;min-width:0;min-height:0}.th{display:flex;align-items:baseline;justify-content:space-between;font-size:26px;margin-bottom:12px}.tc{flex:1;min-height:0}.tc.two{columns:2;column-gap:34px;column-fill:auto}.tr{break-inside:avoid}.tr h4{font-size:23px;margin:14px 0 4px;padding-left:12px;color:var(--c)}.tr:first-child h4{margin-top:0}
+.tl{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:8px 12px;border-radius:12px;font-size:25px;line-height:1.2;min-height:48px}.tl:hover{background:var(--pa)}.tn{width:38px;flex:none;text-align:right;opacity:.6;font-size:22px}.tx{flex:1;min-width:0}.tk{color:#0F7A53;font-weight:700;flex:none}.tq{flex:none;font-size:21px;background:#0C3B3C14;border-radius:99px;padding:2px 12px}.tl.here{background:var(--c);color:#fff;font-weight:700}.tl.here .tn{opacity:1}.tg{flex:none;font-size:20px;background:#fff;color:var(--ink);border-radius:99px;padding:3px 13px}.tb2{margin-top:14px}
 .lst button{display:flex;width:100%;gap:20px;padding:13px 20px;border-radius:12px;font-size:30px;align-items:center}.lst button:hover{background:var(--pa)}.lst .n{font:900 34px/50px "Sofia Sans Extra Condensed";width:50px;border-radius:8px;color:#fff;text-align:center;flex:none}
 .math .story{display:none!important}
 .room{position:absolute;width:860px;height:322px;border-radius:22px;padding:28px 34px;background:#FFE59A}.room.on{background:#fff;box-shadow:0 8px 0 #0C3B3C33}.room svg{position:absolute;right:28px;top:28px}
@@ -146,7 +150,7 @@ function judge(p,s){if(!s.trim())return{ok:false,empty:1};if(p.type==='ival'&&/[
   return{ok,msg}}
 
 /* === STATE === */
-const S={run:1,id:null,routes:{},ans:{},math:false,ready:false};
+const S={seen:{},run:1,id:null,routes:{},ans:{},math:false,ready:false};
 const local={steps:{},cur:{},drafts:{},open:{},peek:null,atMenu:true};
 let slides=[],byId={};
 const PROB=()=>Object.values(BANK).filter(q=>q.kind==='problem');
@@ -159,7 +163,7 @@ async function flush(){if(busy||!db||!S.ready)return;busy=true;let fails=0;
   while(pend.size){const [k,v]=pend.entries().next().value;pend.delete(k);
     try{await db.doc(k).set(v);fails=0}catch(e){if(!pend.has(k))pend.set(k,v);if(++fails>3){mark('off');busy=false;setTimeout(flush,20000);return}await new Promise(r=>setTimeout(r,700*fails+Math.random()*400))}}
   busy=false;mark('saved')}
-let pt;const saveProgress=()=>{clearTimeout(pt);pt=setTimeout(()=>{if(S.ready)put('progress/lesson1',{lesson:1,run:S.run,slide:S.id,slideTitle:byId[S.id]?.title||'',slideNumber:num(S.id),routes:S.routes,justTheMath:S.math,updatedAt:new Date().toISOString()})},400)};
+let pt;const saveProgress=()=>{clearTimeout(pt);pt=setTimeout(()=>{if(S.ready)put('progress/lesson1',{lesson:1,run:S.run,slide:S.id,slideTitle:byId[S.id]?.title||'',slideNumber:num(S.id),routes:S.routes,justTheMath:S.math,seen:Object.keys(S.seen).join(' '),updatedAt:new Date().toISOString()})},400)};
 const event=(type,d)=>put('events/'+Date.now()+'-'+Math.random().toString(36).slice(2,6),{lesson:1,run:S.run,type,...d,at:new Date().toISOString()});
 function saveAns(id,patch){const q=BANK[id],o=S.ans[id]||{};S.ans[id]={...o,...patch};put(`answers/r${S.run}_${id}`,{lesson:1,run:S.run,item:id,subtopic:q.sub||0,kind:q.kind,question:q.name||'',...S.ans[id],at:new Date().toISOString()})}
 async function load(){
@@ -170,7 +174,7 @@ async function load(){
     const a=await db.collection('answers').where('run','==',run).limit(500).get();
     const wd=await db.collection('workbook').limit(500).get();wd.docs.forEach(x=>{const v=x.data();if(v.item&&!wbk.data[v.item]?.text)wbk.data[v.item]={text:v.text||'',hint:!!v.hint,answer:!!v.answer,mark:v.mark||null,sol:!!v.sol,tries:v.tries||0,hs:0,show:false}});
     const early=S.ans;S.run=run;S.ans={};a.docs.forEach(x=>{const v=x.data();if(BANK[v.item])S.ans[v.item]={...v}});
-    if(d){S.routes={...d.routes,...S.routes};S.math=!!d.justTheMath;S.saved=byId[d.slide]?d.slide:null}
+    if(d){S.routes={...d.routes,...S.routes};S.math=!!d.justTheMath;S.saved=byId[d.slide]?d.slide:null;if(d.seen)d.seen.split(' ').forEach(i=>S.seen[i]=1);else{const o=order(),n=o.findIndex(x=>x.id===S.saved);o.slice(0,n+1).forEach(x=>/^[vn]\d|^v/.test(x.id)&&x.id!=='verdict'||(S.seen[x.id]=1))}}
     S.ready=true;const q=[...pend];pend.clear();
     for(const [k,v] of q)if(k.startsWith('answers/')){if(!S.ans[v.item]){S.ans[v.item]=early[v.item];pend.set(`answers/r${run}_${v.item}`,{...v,run})}}else pend.set(k,{...v,run});
     pend.size?(mark('saving'),flush()):mark('saved');
@@ -181,7 +185,7 @@ async function load(){
 const full=s=>slides.filter(x=>x.sub===s&&x.route==='f'),quick=s=>slides.filter(x=>x.sub===s&&x.route==='q');
 const order=()=>slides.filter(x=>!(S.math&&x.story)&&(!x.route||x.route===(S.routes[x.sub]||'f')));
 const num=id=>{const i=order().findIndex(x=>x.id===id);return i<0?0:i+1};
-function go(id,keep){if(!keep)local.peek=null;if(!byId[id])return;local.atMenu=false;S.id=id;S.saved=id;if(!local.peek)saveProgress();render(true)}
+function go(id,keep){if(!keep)local.peek=null;if(!byId[id])return;local.atMenu=false;S.id=id;S.saved=id;S.seen[id]=1;if(!local.peek)saveProgress();render(true)}
 function move(k){const s=byId[S.id];if(local.atMenu)return;
   if(k>0&&s.kind==='check'&&!S.routes[s.sub])return toast('Choose Full or Quick first');
   if(k>0){const li=$('.steps li:not(.on)');if(li&&!local.peekSkip){step();return}}
@@ -202,7 +206,7 @@ function render(anim){const s=byId[S.id];if(!s)return menu();const el=stage(),ol
   el.className='deck-stage'+(S.math?' math':'');el.style.setProperty('--ac',sub?sub.c:C.co);
   const badge=local.peek?`<button class="b s" data-act="back">Back to Quick</button>`:s.route==='q'?`<button class="b s o" data-act="r:${s.sub}:f">Switch to Full</button><span>Quick</span>`:s.route==='f'?`<button class="b s o" data-act="r:${s.sub}:q">Switch to Quick</button><span>Full</span>`:`<span>${s.tag||''}</span>`;
   el.innerHTML=`<section class="slide ${anim?'in':''} ${s.cls||''}" data-id="${s.id}">${s.bare?'':`<div class="top"><span class="n">${s.sub||'1'}</span>${sub?sub.t:'Functions, part 1'}<span class="r">${badge}</span></div><h2>${tx(s.title)}</h2>`}${tx(s.html())}</section>
-  <nav class="bot"><button class="l" data-act="menu">Menu</button><button class="l" data-act="sections">Sections</button><button class="l" data-act="wb">Workbook</button><button class="l" data-act="fx">Formulas</button><span>${local.peek?'':i+' / '+ol.length}</span><div class="bar"><i style="width:${100*i/ol.length}%"></i></div><span id="save"></span><button class="l ${S.math?'on':''}" data-act="math" aria-pressed="${S.math}">Just the math</button><button class="l" data-act="fs">Full screen</button><button class="b s o" data-act="prev">Back</button><button class="b s y" id="nx" data-act="next">Next</button></nav>`;
+  <nav class="bot"><button class="l" data-act="menu">Menu</button><button class="l" data-act="sections">Contents</button><button class="l" data-act="wb">Workbook</button><button class="l" data-act="fx">Formulas</button>${local.peek?'<span></span>':`<button class="l" data-act="sections" aria-label="Slide ${i} of ${ol.length}, open contents">${i} / ${ol.length}</button>`}<div class="bar"><i style="width:${100*i/ol.length}%"></i></div><span id="save"></span><button class="l ${S.math?'on':''}" data-act="math" aria-pressed="${S.math}">Just the math</button><button class="l" data-act="fs">Full screen</button><button class="b s o" data-act="prev">Back</button><button class="b s y" id="nx" data-act="next">Next</button></nav>`;
   mark(saveState);const n=local.steps[s.id]||0;$$('.steps li').forEach((l,k)=>k<n&&l.classList.add('on'));stepBtn();
   s.init&&s.init($('.slide'))}
 const menuSave=()=>saveState==='off'?`<b>Progress is not being saved right now.</b> <button class="b s" data-act="retry">Try again</button>`:saveState==='wait'?'Loading your progress':'Progress is saved automatically.';
@@ -216,8 +220,21 @@ function menu(){local.atMenu=true;local.peek=null;setTimeout(showSync);const el=
   <button class="b s" data-act="sync" style="position:absolute;right:80px;top:972px">Sync: <span data-sync></span></button><div id="menuSave" style="position:absolute;left:84px;top:984px;font-size:28px">${menuSave()}</div></section>`}
 function over(h){const o=document.createElement('div');o.className='over';o.innerHTML=`<div class="card">${h}</div>`;o.addEventListener('click',e=>e.target===o&&o.remove());stage().append(o);$('button',o)?.focus({preventScroll:true})}
 function toast(m){$('.tip')?.remove();const d=document.createElement('div');d.className='tip';d.textContent=m;d.style.cssText='right:40px;bottom:110px';stage().append(d);setTimeout(()=>d.remove(),2200)}
-function sections(){const g=[['title','Start',C.co]];for(const k in SUBS)g.push([`s${k}c`,SUBS[k].t,SUBS[k].c,k]);g.push(['summary','Summary and exit quiz',C.ink]);
-  over(`<h3 style="font-size:70px">Sections</h3><div class="lst">${g.map(([id,t,c,k])=>`<button data-act="go:${id}"><span class="n" style="background:${c}">${k||'·'}</span>${t}${k&&S.routes[k]?`<span style="margin-left:auto;opacity:.7">${S.routes[k]==='f'?'Full':'Quick'}</span>`:''}</button>${k&&S.routes[k]?`<button data-act="go:s${k}p" style="padding-left:92px;font-size:27px">Problems ${k}</button>`:''}${k==='3'?`<button data-act="go:v1" style="padding-left:92px;font-size:27px">Extra: the lowest point</button><button data-act="go:n1" style="padding-left:92px;font-size:27px">From your notebook: 3B5, 2D2</button>`:''}`).join('')}</div><div class="row" style="margin-top:22px"><button class="b" data-act="close">Close</button></div>`)}
+/* === CONTENTS: sections on the left with progress, the slides of one section on the right === */
+const TASKS=s=>{const m={warm:'w',exit:'x',theory:'guess',s4f4:'pred',s2f6:'spot'}[s.id],e=s.id.match(/^s(\d)e$/);
+  return m==='guess'||m==='pred'||m==='spot'?[m]:e?['e'+e[1]]:m||s.kind==='check'||s.kind==='problems'||s.id==='vq'?Object.keys(BANK).filter(k=>new RegExp('^'+(m||s.id)+'\\d+$').test(k)):[]};
+const isDone=s=>{const q=TASKS(s);return q.length?q.every(k=>S.ans[k]?.done):!!S.seen[s.id]};
+const TOC=()=>{const o=order(),a=o.findIndex(x=>x.sub),z=o.findLastIndex(x=>x.sub);return[{k:'0',t:'Start',c:C.co,l:o.slice(0,a)},...Object.keys(SUBS).map(k=>({k,t:SUBS[k].t,c:SUBS[k].c,l:o.filter(x=>x.sub===+k)})),{k:'9',t:'Finish',c:C.ink,l:o.slice(z+1)}]};
+const GROUP=s=>/^n\d/.test(s.id)?'From your notebook':/^v/.test(s.id)?'Extra: the lowest point':s.kind==='check'?'Check':s.kind==='problems'?'Problems':s.kind==='evidence'?'Story':s.route?'Explanation':'';
+function sections(k){const g=TOC(),here=g.find(x=>x.l.some(s=>s.id===S.id)),cur=g.find(x=>x.k===k)||here||g[0],ol=order();
+  $('.over')?.remove();
+  const left=g.map(x=>{const d=x.l.filter(isDone).length;return `<button class="ts ${x===cur?'on':''}" data-act="sec:${x.k}" ${x===cur?'aria-current="true"':''} style="--c:${x.c}"><span class="n">${{0:'·',9:'·'}[x.k]||x.k}</span><span class="tt"><b>${x.t}</b><i><em style="width:${100*d/x.l.length}%"></em></i><small>${d===x.l.length?'Done':`${d} of ${x.l.length} done`}${x===here?' <mark>You are here</mark>':''}</small></span></button>`}).join('');
+  let last=null;const rows=cur.l.map(s=>{const G=GROUP(s),q=TASKS(s),n=q.filter(i=>S.ans[i]?.done).length,on=s.id===S.id,dn=isDone(s),nm=s.story&&!S.seen[s.id]?(s.id==='verdict'?'The answer to the case':'A new clue'):s.id===`s${s.sub}p`?`Problems on ${SUBS[s.sub].t.replace(/\?$/,'').toLowerCase()}`:s.kind==='check'?'3 questions before you start':s.title;
+    const h=G&&G!==last?`<h4>${G}</h4>`:'';last=G;
+    return `<div class="tr" ${h&&G.startsWith('Extra')?'style="break-before:column"':''}>${h}<button class="tl ${on?'here':''} ${dn?'dn':''}" data-act="go:${s.id}" ${on?'aria-current="page"':''}><span class="tn">${ol.indexOf(s)+1}</span><span class="tx">${nm}</span>${on?'<span class="tg">You are here</span>':q.length>1&&!dn?`<span class="tq">${n} of ${q.length}</span>`:dn?'<span class="tk" aria-label="done">✓</span>':''}</button></div>`}).join('');
+  const w=+cur.k&&cur.k<9?WB.filter(p=>p.s===+cur.k):[],wd=w.filter(p=>wbk.data[p.id]?.mark).length,r=S.routes[cur.k];
+  over(`<div class="toc"><div class="tleft"><h3>Contents</h3>${left}</div><div class="tright" style="--c:${cur.c}"><div class="th"><h3>${cur.t}</h3>${r?`<span>Route: <b>${r==='f'?'Full':'Quick'}</b></span>`:''}</div><div class="tc ${cur.l.length>14?'two':''}">${rows}</div><div class="row tb2">${w.length?`<button class="b y s" data-act="wb:${cur.k}">Workbook: ${wd} of ${w.length}</button>`:''}${here&&here!==cur?`<button class="b o s" data-act="sec:${here.k}">Show where I am</button>`:''}<button class="b s" data-act="close" style="margin-left:auto">Close</button></div></div></div>`);
+  $('.over .card').classList.add('wide');$('.over .ts.on').focus({preventScroll:true})}
 
 /* === QUIZ (Check, warm-up, exit quiz): one question at a time, first answer counts === */
 function quiz(el,key,ids,end){let i=ids.findIndex(q=>!S.ans[q]);if(i<0)i=ids.length;const box=$('#quiz',el),side=$('#side',el);
@@ -259,12 +276,12 @@ function player(el,sub,ids){const box=$('#quiz',el),side=$('#side',el);let i=loc
   draw()}
 
 /* === INPUT: clicks, keys, swipe, terms === */
-function act(a){const [k,x,y]=a.split(':');({next:()=>move(1),prev:()=>move(-1),step,back,menu,wb:()=>{wbOpen(parseInt(x));if(x==='3v')$('#wbE')?.scrollIntoView()},wbx:wbClose,fx:fxOpen,fxx:fxClose,sol:()=>solOpen(x),sync:()=>syncSettings(),sections,start:()=>go('title'),cont:()=>go(S.saved),close:()=>$('.over')?.remove(),go:()=>go(x),r:()=>route(+x,y),x:()=>explain(x),
+function act(a){const [k,x,y]=a.split(':');({next:()=>move(1),prev:()=>move(-1),step,back,menu,wb:()=>{wbOpen(parseInt(x));if(x==='3v')$('#wbE')?.scrollIntoView()},wbx:wbClose,fx:fxOpen,fxx:fxClose,sec:()=>sections(x),sol:()=>solOpen(x),sync:()=>syncSettings(),sections:()=>sections(),start:()=>go('title'),cont:()=>go(S.saved),close:()=>$('.over')?.remove(),go:()=>go(x),r:()=>route(+x,y),x:()=>explain(x),
   math:()=>{S.math=!S.math;saveProgress();const s=byId[S.id];if(S.math&&s.story){move(1)}else render()},
   fs:()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>toast('Full screen is not available here'));if(!p&&!document.fullscreenElement)toast('Full screen is not available here')},
   retry:()=>{mark('wait');load()},
   again:()=>over(`<h3 style="font-size:70px">Start lesson 1 again?</h3><p>You begin round ${S.run+1} with empty answers. The results of round ${S.run} stay saved.</p><div class="row" style="margin-top:28px"><button class="b c" data-act="again2">Start round ${S.run+1}</button><button class="b o" data-act="close">Cancel</button></div>`),
-  again2:()=>{S.run++;S.ans={};S.routes={};Object.assign(local,{steps:{},cur:{},drafts:{},open:{}});event('restart',{});go('title')}
+  again2:()=>{S.run++;S.ans={};S.seen={};S.routes={};Object.assign(local,{steps:{},cur:{},drafts:{},open:{}});event('restart',{});go('title')}
 }[k]||(()=>{}))()}
 document.addEventListener('click',e=>{const t=e.target.closest('.t');$('.tip')?.remove();
   if(t){const d=document.createElement('div');d.className='tip';d.lang='uk';d.textContent=t.dataset.ua;stage().append(d);const p=toStage(t);d.style.left=Math.min(p.x,1900-d.offsetWidth)+'px';d.style.top=p.y+48+'px';return}
@@ -632,7 +649,7 @@ function wbOpen(s){s=+s||wbk.open||byId[S.id]?.sub||1;wbk.open=s;let el=$('#wb')
   el.innerHTML=tx(`<header><div class="in"><button class="wbb" data-act="wbx">Back to the slides</button><b class="ti">Workbook</b><button class="wbb" data-act="fx">Formulas</button><span id="wbs"></span></div><nav class="in">${[1,2,3,4].map(k=>`<button data-act="wb:${k}" style="--c:${SUBS[k].c}" ${k===s?'aria-current="page"':''}>${k}. ${SUBS[k].t} <span id="wn${k}"></span></button>`).join('')}</nav></header>
   <main class="in"><h2>${SUBS[s].t}</h2><p class="mu">Work on paper. You can type your answer so that Claude can check it later. Open the answer only after your own try, then mark how it went.</p><p id="wbsum"></p>
   ${s===4?R`<p>The six basic functions are §x,\;x^2,\;x^3,\;\sqrt x,\;\frac1x§ and §|x|§.</p>`:''}
-  ${(s===3?'ABCDE':'ABCD').split('').map(l=>`<h3 id="wb${l}">${LV[l]}</h3>${l==='E'?'<p>The slides for these are in Sections, "Extra: the lowest point".</p>':''}${s===3&&l==='B'?`<div class="wf"><p>Graph §G§, for problems 3B1 to 3B3</p>${plot({w:860,h:480,x:[-6,7],y:[-4.8,3.8],fns:[{f:x=>x<-2?2-2*(x+5):x<1?-4+7*(x+2)/3:x<4?4-x:0,a:-5,b:6,w:8}],pts:[[-5,2],[-2,-4],[1,3],[4,0],[6,0]].map(([x,y])=>({x,y}))})}</div>`:''}${WB.filter(p=>p.s===s&&p.l===l).map(p=>`<section class="wp" id="p${p.id}"></section>`).join('')}`).join('')}
+  ${(s===3?'ABCDE':'ABCD').split('').map(l=>`<h3 id="wb${l}">${LV[l]}</h3>${l==='E'?'<p>The slides for these are in Contents, Reading graphs, "Extra: the lowest point".</p>':''}${s===3&&l==='B'?`<div class="wf"><p>Graph §G§, for problems 3B1 to 3B3</p>${plot({w:860,h:480,x:[-6,7],y:[-4.8,3.8],fns:[{f:x=>x<-2?2-2*(x+5):x<1?-4+7*(x+2)/3:x<4?4-x:0,a:-5,b:6,w:8}],pts:[[-5,2],[-2,-4],[1,3],[4,0],[6,0]].map(([x,y])=>({x,y}))})}</div>`:''}${WB.filter(p=>p.s===s&&p.l===l).map(p=>`<section class="wp" id="p${p.id}"></section>`).join('')}`).join('')}
   <p class="mu">* Taken or adapted from D. Lippman, M. Rasmussen, <a href="https://www.opentextbookstore.com/precalc/index-first.html" target="_blank" rel="noopener">Precalculus: An Investigation of Functions</a>, chapter 1, CC BY-SA.</p>
   <div class="ro">${s<4?`<button class="wbb k" data-act="wb:${s+1}">Next: ${SUBS[s+1].t}</button>`:''}<button class="wbb" data-act="wbx">Back to the slides</button></div></main>`);
   WB.filter(p=>p.s===s).forEach(p=>wbItem(p.id));wbHead();$('.deck-viewport').inert=true;el.scrollTop=0;const n=$('nav',el),c=$('[aria-current]',el);n.scrollLeft=c.offsetLeft-n.offsetLeft-20}
