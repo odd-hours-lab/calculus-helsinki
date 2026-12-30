@@ -910,6 +910,17 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T23:05:04.970Z"
+  },
+  "workbook/3D2": {
+   "lesson": 1,
+   "item": "3D2",
+   "question": "A function is increasing on all real numbers. Can it have two x-intercepts? Explain.",
+   "text": "Yes, because ",
+   "answer": true,
+   "show": true,
+   "mark": "wrong",
+   "tries": 1,
+   "at": "2026-12-30T23:05:32.239Z"
   }
  }
 }
