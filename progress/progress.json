@@ -619,6 +619,18 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T17:56:05.136Z"
+  },
+  "workbook/2B1": {
+   "lesson": 1,
+   "item": "2B1",
+   "question": "Find the domain of f(x)=3-\\sqrt{6-2x}.",
+   "hint": true,
+   "hs": 0,
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T17:57:06.604Z"
   }
  }
 }
