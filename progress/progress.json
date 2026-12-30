@@ -711,6 +711,16 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T18:24:34.067Z"
+  },
+  "workbook/2C4": {
+   "lesson": 1,
+   "item": "2C4",
+   "question": "Find the domain of f(x)=\\sqrt{x+2}+\\sqrt{5-x}.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T18:26:38.336Z"
   }
  }
 }
