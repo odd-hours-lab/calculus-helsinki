@@ -791,6 +791,26 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T18:55:30.453Z"
+  },
+  "workbook/3A6": {
+   "lesson": 1,
+   "item": "3A6",
+   "question": "Is y a function of x if y=x^2-3?",
+   "text": "Yes, because ",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T18:55:51.541Z"
+  },
+  "workbook/3A7": {
+   "lesson": 1,
+   "item": "3A7",
+   "question": "Is y a function of x if x=y^2-1?",
+   "text": "No, because ",
+   "answer": true,
+   "show": true,
+   "at": "2026-12-30T18:55:57.184Z"
   }
  }
 }
