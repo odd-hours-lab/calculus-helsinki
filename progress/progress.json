@@ -821,6 +821,16 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T18:57:37.001Z"
+  },
+  "workbook/3B2": {
+   "lesson": 1,
+   "item": "3B2",
+   "question": "Where is G increasing, decreasing and constant?",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T18:57:51.468Z"
   }
  }
 }
