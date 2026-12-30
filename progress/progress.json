@@ -3,16 +3,16 @@
   "progress/lesson1": {
    "lesson": 1,
    "run": 1,
-   "slide": "s3p",
-   "slideTitle": "Your turn",
-   "slideNumber": 36,
+   "slide": "s3e",
+   "slideTitle": "Machine A's outputs, plotted",
+   "slideNumber": 37,
    "routes": {
     "1": "f",
     "2": "f",
     "3": "f"
    },
    "justTheMath": false,
-   "updatedAt": "2026-12-30T23:06:56.288Z"
+   "updatedAt": "2026-12-30T23:12:15.691Z"
   },
   "answers/r1_w1": {
    "lesson": 1,
@@ -961,9 +961,16 @@
    "kind": "problem",
    "question": "In which equation is y a function of x?",
    "hints": 1,
-   "attempts": 0,
-   "status": "trying",
-   "at": "2026-12-30T23:11:51.172Z"
+   "attempts": 1,
+   "status": "hint",
+   "answer": "D",
+   "done": true,
+   "solved": true,
+   "correct": true,
+   "tried": [
+    3
+   ],
+   "at": "2026-12-30T23:12:06.090Z"
   }
  }
 }
