@@ -741,6 +741,16 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T18:42:28.278Z"
+  },
+  "workbook/3A1": {
+   "lesson": 1,
+   "item": "3A1",
+   "question": "The point (-2,5) is on the graph of f. Write this fact with function notation.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T18:43:24.446Z"
   }
  }
 }
