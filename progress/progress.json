@@ -721,6 +721,14 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T18:26:38.336Z"
+  },
+  "workbook/2D1": {
+   "lesson": 1,
+   "item": "2D1",
+   "question": "A student simplifies \\dfrac{x^2-4}{x-2}=x+2 and says: \"The domain is all real numbers.\" Find the mistake.",
+   "answer": true,
+   "show": true,
+   "at": "2026-12-30T18:29:24.409Z"
   }
  }
 }
