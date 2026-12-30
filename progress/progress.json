@@ -945,12 +945,13 @@
    "subtopic": 3,
    "kind": "problem",
    "question": "On which intervals is this function increasing?",
-   "attempts": 2,
-   "answer": "[-4,1),[2,4]",
+   "attempts": 3,
+   "answer": "[-4,1],[2,4]",
    "hints": 0,
    "correct": false,
-   "status": "trying",
-   "at": "2026-12-30T23:10:29.686Z"
+   "status": "solution",
+   "done": true,
+   "at": "2026-12-30T23:10:43.321Z"
   }
  }
 }
