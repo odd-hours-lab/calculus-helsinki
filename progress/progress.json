@@ -831,6 +831,16 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T18:57:51.468Z"
+  },
+  "workbook/3B3": {
+   "lesson": 1,
+   "item": "3B3",
+   "question": "How many solutions does G(x)=1 have? You do not need to find them.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T18:58:45.087Z"
   }
  }
 }
