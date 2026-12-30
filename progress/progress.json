@@ -848,7 +848,9 @@
    "question": "f(x)=(x+4)^2-9. Find the x-intercepts and the interval where f is decreasing.",
    "answer": true,
    "show": true,
-   "at": "2026-12-30T19:05:03.857Z"
+   "mark": "wrong",
+   "tries": 2,
+   "at": "2026-12-30T22:40:19.039Z"
   }
  }
 }
