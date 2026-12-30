@@ -569,6 +569,16 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T17:52:07.136Z"
+  },
+  "workbook/2A3": {
+   "lesson": 1,
+   "item": "2A3",
+   "question": "Write with intervals: x\\ne0.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T17:52:50.933Z"
   }
  }
 }
