@@ -868,7 +868,9 @@
    "question": "f(x)=x^2-6x+5. Find the intercepts, the lowest point, the range, and the intervals where f is increasing and decreasing.",
    "answer": true,
    "show": true,
-   "at": "2026-12-30T22:47:44.452Z"
+   "mark": "wrong",
+   "tries": 2,
+   "at": "2026-12-30T22:48:11.126Z"
   }
  }
 }
