@@ -881,6 +881,14 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T22:53:42.314Z"
+  },
+  "workbook/3C3": {
+   "lesson": 1,
+   "item": "3C3",
+   "question": "A ball has height h(t)=20t-5t^2 metres after t seconds. When is it on the ground? How high does it go? On which interval is the height increasing?",
+   "answer": true,
+   "show": true,
+   "at": "2026-12-30T22:55:55.747Z"
   }
  }
 }
