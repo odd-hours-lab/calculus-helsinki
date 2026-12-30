@@ -771,6 +771,16 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T18:49:45.013Z"
+  },
+  "workbook/3A4": {
+   "lesson": 1,
+   "item": "3A4",
+   "question": "Find the x-intercepts of f(x)=x^2-25.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T18:54:23.017Z"
   }
  }
 }
