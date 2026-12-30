@@ -841,6 +841,14 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T18:58:45.087Z"
+  },
+  "workbook/3B4": {
+   "lesson": 1,
+   "item": "3B4",
+   "question": "f(x)=(x+4)^2-9. Find the x-intercepts and the interval where f is decreasing.",
+   "answer": true,
+   "show": true,
+   "at": "2026-12-30T19:05:03.857Z"
   }
  }
 }
