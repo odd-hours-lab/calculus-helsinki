@@ -851,6 +851,14 @@
    "mark": "wrong",
    "tries": 2,
    "at": "2026-12-30T22:40:19.039Z"
+  },
+  "workbook/3B5": {
+   "lesson": 1,
+   "item": "3B5",
+   "question": "x^2+y^2=25. Find all y for x=3. Then write the formula of the top half as a function of x.",
+   "answer": true,
+   "show": true,
+   "at": "2026-12-30T22:43:44.478Z"
   }
  }
 }
