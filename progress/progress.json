@@ -631,6 +631,14 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T17:57:06.604Z"
+  },
+  "workbook/2B2": {
+   "lesson": 1,
+   "item": "2B2",
+   "question": "Find the domain of f(x)=\\dfrac{3x+1}{4x+2}.",
+   "answer": true,
+   "show": true,
+   "at": "2026-12-30T18:04:09.191Z"
   }
  }
 }
