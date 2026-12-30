@@ -559,6 +559,16 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T17:51:35.886Z"
+  },
+  "workbook/2A2": {
+   "lesson": 1,
+   "item": "2A2",
+   "question": "Write as an interval: x>-3.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T17:52:07.136Z"
   }
  }
 }
