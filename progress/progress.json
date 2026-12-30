@@ -599,6 +599,16 @@
    "mark": "right",
    "tries": 1,
    "at": "2026-12-30T17:54:31.904Z"
+  },
+  "workbook/2A6": {
+   "lesson": 1,
+   "item": "2A6",
+   "question": "Find the domain of f(x)=3\\sqrt{x-2}.",
+   "answer": true,
+   "show": true,
+   "mark": "right",
+   "tries": 1,
+   "at": "2026-12-30T17:55:43.938Z"
   }
  }
 }
